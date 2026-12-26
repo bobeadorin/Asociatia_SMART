@@ -26,6 +26,18 @@
   margin-right: 1rem;
 }
 
+.language-key {
+  cursor: pointer;
+}
+
+.language-key:hover {
+  color: blue;
+}
+
+.active-language-key {
+  color: blue;
+}
+
 #left-wrapper {
   border-right: 4px solid #b4b6fc;
 }

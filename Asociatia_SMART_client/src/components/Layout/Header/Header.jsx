@@ -3,7 +3,7 @@ import "./HeaderStyles.css";
 import { useLanguage } from "../../../hooks/useLanguage";
 
 export default function Header() {
-  const { setLanguage, strings } = useLanguage();
+  const { setLanguage, strings, language } = useLanguage();
 
   return (
     <header className="headerWrapper">
@@ -20,10 +20,18 @@ export default function Header() {
           </span>
         </div>
         <div className="header-info-wrapper" id="right-wrapper">
-          <span id="header-mailSpan" className="header-info-span" onClick={() => setLanguage(LANGUAGES.EN)}>
+          <span
+            id="header-mailSpan"
+            className={`header-info-span language-key ${language === LANGUAGES.EN ? "active-language-key" : ""}`}
+            onClick={() => setLanguage(LANGUAGES.EN)}
+          >
             {strings.headerText.languageLabels.en}
           </span>
-          <span id="header-mailSpan" className="header-info-span" onClick={() => setLanguage(LANGUAGES.RO)}>
+          <span
+            id="header-mailSpan"
+            className={`header-info-span language-key  ${language === LANGUAGES.RO ? "active-language-key" : ""}`}
+            onClick={() => setLanguage(LANGUAGES.RO)}
+          >
             {strings.headerText.languageLabels.ro}
           </span>
         </div>
